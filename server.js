@@ -1,8 +1,21 @@
 import express from "express";
 
-const app = express();
+// router import
+import authRouter from "./routes/auth.route.js";
 
+import dotenv from "dotenv";
+dotenv.config();
+const app = express();
+const PORT = process.env.PORT || 8000;
+// middleware
+app.use(express.json());
+
+// routes
 app.get("/", (req, res) => {
   res.send("running on port");
 });
-app.listen(3000);
+app.use("/api/auth", authRouter);
+
+app.listen(PORT, () => {
+  console.log(`app running on ${PORT}`);
+});

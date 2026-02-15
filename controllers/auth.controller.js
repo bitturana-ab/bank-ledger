@@ -59,7 +59,11 @@ const registerController = async (req, res) => {
 const loginController = async (req, res) => {
   try {
     const { email, password } = req.body;
-
+    if (!email || !password) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Email or password required" });
+    }
     const user = await userModel.findOne({ email });
     if (!user) {
       return res.status(401).json({
@@ -89,8 +93,9 @@ const loginController = async (req, res) => {
       },
       token,
     });
-  } catch (error) {}
-  res.status(200).json({ success: true, message: "User logged in" });
+  } catch (error) {
+    res.status(403).json({ success: false, message: "User logged error" });
+  }
 };
 
 export { registerController, loginController };

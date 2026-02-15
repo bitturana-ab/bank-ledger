@@ -20,12 +20,12 @@ const userSchema = new mongoose.Schema(
 );
 
 // hash password before save
-userSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
   // save hash pass
   const hashPass = await bcrypt.hash(this.password, 10);
   this.password = hashPass;
-  return next();
+  return;
 });
 
 // method to comare hash pass

@@ -51,7 +51,45 @@ const registerController = async (req, res) => {
   }
 };
 
+/**
+ * - POST '/api/auth/login'
+ * @body {email,password} req
+ * @json {token} res
+ */
 const loginController = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    const user = await userModel.findOne({ email });
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "Email or password is INVALID",
+      });
+    }
+
+    // if user then compare pass
+    const isValidPassword = await user.comparePassword(password);
+    if (!isValidPassword) {
+      return res.status(401).json({
+        success: false,
+        message: "Email or password is INVALID",
+      });
+    }
+    // if valid pass then generate token
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "3d",
+    });
+    res.cookie("token", token);
+    res.status(401).json({
+      success: true,
+      message: "Login successfully",
+      user: {
+        email: user.email,
+      },
+      token,
+    });
+  } catch (error) {}
   res.status(200).json({ success: true, message: "User logged in" });
 };
 

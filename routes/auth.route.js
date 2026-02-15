@@ -8,6 +8,6 @@ const router = express.Router();
 
 // /api/auth/register
 router.post("/register", registerController);
-router.get("/login", loginController);
+router.post("/login", loginController);
 
 export default router;

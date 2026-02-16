@@ -64,7 +64,7 @@ const loginController = async (req, res) => {
         .status(401)
         .json({ success: false, message: "Email or password required" });
     }
-    const user = await userModel.findOne({ email });
+    const user = await userModel.findOne({ email }).select("+password");
     if (!user) {
       return res.status(401).json({
         success: false,

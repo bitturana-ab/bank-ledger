@@ -5,7 +5,9 @@ import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.route.js";
 
 import dotenv from "dotenv";
+import connectDB from "./config/dbConfig.js";
 dotenv.config();
+connectDB();
 const app = express();
 const PORT = process.env.PORT || 8000;
 // middleware
